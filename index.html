@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>메모 캘린더</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Memo Calendar</p>
+        <h1>메모가 있는 캘린더</h1>
+        <p class="subtitle">날짜별로 메모를 남기고 자동 저장으로 안전하게 보관하세요.</p>
+      </div>
+      <div class="hero-actions">
+        <span class="chip">Auto Save</span>
+        <span class="chip">Local Storage</span>
+      </div>
+    </header>
+
+    <section class="calendar-card" aria-label="달력">
+      <div class="calendar-head">
+        <button type="button" id="prev" class="nav-btn" aria-label="이전 달">◀</button>
+        <div id="month" class="month-label" aria-live="polite"></div>
+        <button type="button" id="next" class="nav-btn" aria-label="다음 달">▶</button>
+      </div>
+
+      <div class="weekdays" id="weekdays" aria-hidden="true">
+        <span>일</span>
+        <span>월</span>
+        <span>화</span>
+        <span>수</span>
+        <span>목</span>
+        <span>금</span>
+        <span>토</span>
+      </div>
+
+      <div id="dates" class="dates-grid"></div>
+    </section>
+  </main>
+
+  <div
+    id="memoModal"
+    class="memo-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="memoTitle"
+  >
+    <div class="memo-card memo-dialog">
+      <div class="memo-head">
+        <div>
+          <p class="memo-title" id="memoTitle">선택된 날짜</p>
+          <h2 id="selectedDateLabel"></h2>
+        </div>
+        <div class="memo-head-actions">
+          <button type="button" id="clearMemo" class="ghost-btn">내용 지우기</button>
+          <button type="button" id="closeMemoModal" class="ghost-btn">닫기</button>
+        </div>
+      </div>
+
+      <label class="sr-only" for="memoInput">메모 입력</label>
+      <textarea id="memoInput" placeholder="메모를 적어보세요. Enter로 줄바꿈할 수 있어요."></textarea>
+
+      <div class="memo-foot">
+        <span id="memoStatus" aria-live="polite">자동 저장됨</span>
+        <div class="memo-actions">
+          <button type="button" id="saveMemo" class="ghost-btn">수동 저장</button>
+          <button type="button" id="exportMemos" class="ghost-btn">백업 내보내기</button>
+          <button type="button" id="importMemosBtn" class="ghost-btn">백업 불러오기</button>
+          <input type="file" id="importMemos" accept="application/json" hidden>
+        </div>
+        <button type="button" id="todayBtn" class="solid-btn">오늘로 이동</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
